@@ -1,0 +1,11 @@
+[
+  {
+    "task": "ansible"
+  },
+  {
+    "task": "terraform"
+  },
+  {
+    "task": "docker"
+  }
+]
