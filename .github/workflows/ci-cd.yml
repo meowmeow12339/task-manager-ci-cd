@@ -34,7 +34,9 @@ jobs:
           npm run build
 
       - name: Deploy to GitHub Pages
-        run: |
-          cd frontend
-          npm run deploy
+        uses: peaceiris/actions-gh-pages@v5
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: frontend/build
+
 
