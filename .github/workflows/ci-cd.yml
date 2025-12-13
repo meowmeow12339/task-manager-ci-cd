@@ -1,18 +1,29 @@
+<<<<<<< HEAD
 name: CI Pipeline
+=======
+name: React CI/CD
+>>>>>>> a5b0fab (Setup React CI/CD pipeline with GitHub Pages deployment)
 
 on:
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
+      # 1️⃣ Checkout the repository
       - name: Checkout code
         uses: actions/checkout@v4
 
+<<<<<<< HEAD
       - name: List project files
         run: ls -la
 
@@ -20,3 +31,29 @@ jobs:
         run: |
           echo "CI check completed for static project"
 
+=======
+      # 2️⃣ Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      # 3️⃣ Install dependencies (inside frontend)
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm install
+
+      # 4️⃣ Build React app
+      - name: Build React app
+        run: |
+          cd frontend
+          npm run build
+
+      # 5️⃣ Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
+        run: |
+          cd frontend
+          npm run deploy
+
+>>>>>>> a5b0fab (Setup React CI/CD pipeline with GitHub Pages deployment)
